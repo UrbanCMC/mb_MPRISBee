@@ -157,6 +157,10 @@ namespace MusicBeePlugin
                     break;
                 }
 
+                case NotificationType.NowPlayingLyricsReady:
+                    SendMetadataChange();
+                    break;
+
                 case NotificationType.PlayingTracksChanged:
                 {
                     SendAvailablePlayerActions();
@@ -248,6 +252,7 @@ namespace MusicBeePlugin
             var fileUrl = mbApiInterface.NowPlaying_GetFileUrl();
             var trackId = MakeTrackId(fileUrl);
             var length = (long)mbApiInterface.NowPlaying_GetDuration() * 1000;
+            var lyrics = mbApiInterface.NowPlaying_GetLyrics();
 
             var metadata = new Dictionary<string, VariantValue>
             {
@@ -300,6 +305,11 @@ namespace MusicBeePlugin
             if (!string.IsNullOrEmpty(lyricist))
             {
                 metadata["xesam:lyricist"] = SplitTag(lyricist);
+            }
+
+            if (!string.IsNullOrEmpty(lyrics))
+            {
+                metadata["xesam:asText"] = lyrics;
             }
 
             if (!string.IsNullOrEmpty(genres))
