@@ -28,12 +28,6 @@ namespace MusicBeePlugin
 
         public Plugin()
         {
-            var winePrefix1 = Environment.GetEnvironmentVariable("WINEPREFIX");
-            if (string.IsNullOrEmpty(winePrefix1))
-            {
-                throw new PlatformNotSupportedException("WINEPREFIX not set. MusicBee appears to not be running in wine.");
-            }
-
             // from https://github.com/sll552/DiscordBee/blob/master/DiscordBee.cs
             AppDomain.CurrentDomain.AssemblyResolve += (_, args) =>
             {
