@@ -1,5 +1,5 @@
 # mb_MPRISBee plugin
-A MusicBee plugin that exposes the player status via a DBUS MPRIS integration. To install, simply place the build output in MusicBee's `Plugins` directory.
+A MusicBee plugin that exposes the player status via a DBUS MPRIS integration. To install, simply place the build output in MusicBee's `Plugins` directory. This is most likely at `.../drive_c/Program Files (x86)/MusicBee/Plugins/`.
 
 ### Changes in this fork
 * Fixed a typo that caused a `Play` event to be sent when MusicBee finishes playback, instead of `Stop`.
